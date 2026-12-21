@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reaction Game - Dashboard</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f4f5f7; color: #222; }
+  header { background: #1f2937; color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; }
+  main { padding: 16px 20px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .card { background: #fff; border-radius: 10px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h2 { font-size: 15px; margin: 0 0 10px; color: #555; text-transform: uppercase; letter-spacing: .04em; }
+  .big { font-size: 34px; font-weight: 700; }
+  .row { display: flex; gap: 10px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+  button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; font-size: 14px; }
+  button.secondary { background: #6b7280; }
+  input[type=number], input[type=text], select { padding: 6px; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 5px 6px; border-bottom: 1px solid #eee; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  .win { color: #2563eb; font-weight: 700; }
+  .muted { color: #888; }
+  .ok { color: #15803d; } .bad { color: #b91c1c; }
+  #state { font-weight: 700; }
+  #error { color: #b91c1c; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Networked Reaction Game · Dashboard</strong>
+  <span>State: <span id="state">-</span> · Round <span id="round">0</span></span>
+</header>
+<main>
+  <section class="card">
+    <h2>Control</h2>
+    <div class="row">
+      Mode
+      <select id="mode">
+        <option value="A">A · Button vs Touch (both on Arduino)</option>
+        <option value="B">B · Arduino vs Remote web player</option>
+      </select>
+    </div>
+    <div class="row"><label><input type="checkbox" id="comp"> Lag compensation</label></div>
+    <div class="row">Network label <input type="text" id="label" size="12" placeholder="wifi">
+      <button class="secondary" id="apply">Apply</button></div>
+    <div class="row">Rounds <input type="number" id="count" value="1" min="1" style="width:60px">
+      <button id="start">Start</button> <button class="secondary" id="stop">Stop</button>
+      <button class="secondary" id="reset">Reset score</button></div>
+    <div class="row muted">Remote player: <span id="player">-</span> · Auto rounds left: <span id="left">0</span></div>
+    <div id="error"></div>
+    <div class="row"><a href="/results.csv">Download results.csv</a></div>
+  </section>
+
+  <section class="card">
+    <h2>Score</h2>
+    <div class="row"><span id="n1">P1</span>: <span class="big" id="s1">0</span></div>
+    <div class="row"><span id="n2">P2</span>: <span class="big" id="s2">0</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Latency (measured on the Pi)</h2>
+    <table>
+      <tr><th>Channel</th><th>RTT median</th><th>Jitter</th><th>Samples</th></tr>
+      <tr><td>USB serial (115200)</td><td id="srtt">-</td><td id="sjit">-</td><td id="sn">-</td></tr>
+      <tr><td>WebSocket (network)</td><td id="wrtt">-</td><td id="wjit">-</td><td id="wn">-</td></tr>
+    </table>
+  </section>
+
+  <section class="card" style="grid-column: 1 / -1">
+    <h2>Last rounds</h2>
+    <table>
+      <thead><tr><th>#</th><th>Mode</th><th>Label</th><th>Comp.</th>
+        <th>P1 measured</th><th>P1 RTT</th><th>P1 reaction</th><th>P1 Arduino</th>
+        <th>P2 measured</th><th>P2 RTT</th><th>P2 reaction</th>
+        <th>Winner</th><th>Reason</th></tr></thead>
+      <tbody id="hist"></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const f = (v) => v == null ? '-' : v.toFixed(1);
+let ws, firstStatus = true;
+
+function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+
+function render(s) {
+  $('state').textContent = s.state; $('round').textContent = s.round;
+  $('player').innerHTML = s.player_connected ? '<span class="ok">connected</span>' : '<span class="bad">not connected</span>';
+  $('left').textContent = s.auto_left;
+  $('n1').textContent = s.names.p1; $('n2').textContent = s.names.p2;
+  $('s1').textContent = s.scores.p1; $('s2').textContent = s.scores.p2;
+  $('srtt').textContent = f(s.serial_rtt.median_ms) + ' ms'; $('sjit').textContent = f(s.serial_rtt.jitter_ms) + ' ms'; $('sn').textContent = s.serial_rtt.n;
+  $('wrtt').textContent = f(s.ws_rtt.median_ms) + ' ms';     $('wjit').textContent = f(s.ws_rtt.jitter_ms) + ' ms';     $('wn').textContent = s.ws_rtt.n;
+  if (firstStatus) {                       // fill the form once, then let the user edit it
+    $('mode').value = s.mode; $('comp').checked = s.compensation; $('label').value = s.label;
+    firstStatus = false;
+  }
+  $('hist').innerHTML = s.history.map(r => {
+    const a = r.players.p1, b = r.players.p2;
+    const cell = (p, k) => p.foul ? 'FOUL' : f(p[k]);
+    return `<tr><td>${r.round}</td><td>${r.mode}</td><td>${r.label}</td><td>${r.compensation ? 'on' : 'off'}</td>
+      <td>${cell(a,'measured_ms')}</td><td>${f(a.rtt_ms)}</td><td>${cell(a,'comp_ms')}</td><td>${f(a.arduino_ms)}</td>
+      <td>${cell(b,'measured_ms')}</td><td>${f(b.rtt_ms)}</td><td>${cell(b,'comp_ms')}</td>
+      <td class="win">${r.winner_name || '-'}</td><td class="muted">${r.reason}</td></tr>`;
+  }).join('');
+}
+
+function connect() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/ws?role=dashboard`);
+  ws.onmessage = (ev) => {
+    const m = JSON.parse(ev.data);
+    if (m.type === 'status') { render(m); $('error').textContent = ''; }
+    if (m.type === 'error') $('error').textContent = m.msg;
+  };
+  ws.onclose = () => setTimeout(connect, 1000);
+}
+
+$('apply').onclick = () => send({ type: 'config', mode: $('mode').value, compensation: $('comp').checked, label: $('label').value });
+$('mode').onchange = $('comp').onchange = $('apply').onclick;
+$('start').onclick = () => send({ type: 'start', count: parseInt($('count').value) || 1 });
+$('stop').onclick = () => send({ type: 'stop' });
+$('reset').onclick = () => send({ type: 'reset_scores' });
+connect();
+</script>
+</body>
+</html>

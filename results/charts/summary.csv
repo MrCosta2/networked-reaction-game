@@ -1,0 +1,6 @@
+condition,rounds,rtt_median_ms,measured_median_ms,compensated_median_ms,error_median_ms,error_abs_max_ms,rounds_off_by_over_25ms
+Normal,9,11.5,216.6,202.7,2.7,31.4,1
++50 ms,10,59.9,265.2,204.5,4.5,18.7,0
++100 ms,10,110.3,314.2,203.0,3.0,20.3,0
+Jitter 100±40 ms,10,116.9,331.9,208.1,8.1,463.8,4
+Loss 10%,10,13.1,214.3,203.3,3.3,29.9,2

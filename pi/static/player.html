@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Reaction Game - Remote Player</title>
+<style>
+  html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; user-select: none;
+               -webkit-user-select: none; touch-action: manipulation; }
+  #pad { height: 100%; display: flex; flex-direction: column; align-items: center;
+         justify-content: center; color: #fff; background: #555; text-align: center; }
+  #big { font-size: 12vw; font-weight: 800; }
+  #small { font-size: 4.5vw; margin-top: 2vh; opacity: .9; padding: 0 4vw; }
+  #bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 12px; font-size: 14px;
+         background: rgba(0,0,0,.35); color: #fff; display: flex; justify-content: space-between; }
+  .idle { background: #555 !important; }
+  .wait { background: #c62828 !important; }
+  .go   { background: #2e7d32 !important; }
+  .win  { background: #1565c0 !important; }
+  .lose { background: #6a1b9a !important; }
+</style>
+</head>
+<body>
+<div id="pad" class="idle">
+  <div id="big">Connecting…</div>
+  <div id="small">Remote player</div>
+</div>
+<div id="bar">
+  <span id="conn">offline</span>
+  <label><input type="checkbox" id="bot"> Bot: press <input id="botms" type="number" value="200"
+         style="width:60px"> ms after GO</label>
+</div>
+
+<script>
+// This page NEVER measures time. It only reacts: the Pi measures everything with its own clock.
+const pad = document.getElementById('pad');
+const big = document.getElementById('big');
+const small = document.getElementById('small');
+const conn = document.getElementById('conn');
+let ws, state = 'idle', pressedThisRound = false;
+
+function show(cls, b, s) { pad.className = cls; big.textContent = b; small.textContent = s || ''; }
+
+function connect() {
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  ws = new WebSocket(`${proto}://${location.host}/ws?role=player`);
+  ws.onopen = () => { conn.textContent = 'online'; show('idle', 'Ready', 'Waiting for the next round'); };
+  ws.onclose = () => { conn.textContent = 'offline'; show('idle', 'Offline', 'Reconnecting…');
+                       setTimeout(connect, 1000); };
+  ws.onmessage = (ev) => {
+    const m = JSON.parse(ev.data);
+    if (m.type === 'ping') {                          // answer immediately: the Pi measures the RTT
+      ws.send(JSON.stringify({ type: 'pong', id: m.id }));
+      return;
+    }
+    if (m.type === 'ready') {
+      state = 'wait'; pressedThisRound = false;
+      show('wait', 'WAIT…', `Round ${m.round} - do not press yet`);
+    } else if (m.type === 'go') {
+      state = 'go';
+      show('go', 'PRESS!', '');
+      if (document.getElementById('bot').checked) {   // controlled experiment: fixed "reaction"
+        const d = parseInt(document.getElementById('botms').value) || 0;
+        setTimeout(press, d);
+      }
+    } else if (m.type === 'result') {
+      state = 'idle';
+      const me = m.players.p2;
+      const won = m.winner === 'p2';
+      let detail;
+      if (me.foul) detail = 'Foul: you pressed too early';
+      else if (me.measured_ms == null) detail = 'Too slow (timeout)';
+      else detail = `Measured ${me.measured_ms.toFixed(1)} ms · RTT ${me.rtt_ms != null ? me.rtt_ms.toFixed(1) : '?'} ms`
+                  + (me.comp_ms != null ? ` · Reaction ≈ ${me.comp_ms.toFixed(1)} ms` : '');
+      show(won ? 'win' : 'lose', won ? 'YOU WIN' : 'YOU LOSE', detail);
+    }
+  };
+}
+
+function press() {
+  if (pressedThisRound || !ws || ws.readyState !== 1) return;
+  if (state !== 'wait' && state !== 'go') return;
+  pressedThisRound = true;
+  ws.send(JSON.stringify({ type: 'press' }));         // send first, update the screen after
+  if (state === 'go') show('go', '✓', 'Sent');
+}
+
+// pointerdown fires when the finger touches the screen ('click' waits for release and adds delay)
+pad.addEventListener('pointerdown', (e) => { e.preventDefault(); press(); });
+document.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); press(); } });
+
+connect();
+</script>
+</body>
+</html>

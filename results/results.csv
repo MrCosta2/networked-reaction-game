@@ -1,0 +1,71 @@
+time,round,mode,label,compensation,winner,reason,p1_name,p1_channel,p1_measured_ms,p1_rtt_ms,p1_comp_ms,p1_arduino_ms,p1_foul,p2_name,p2_channel,p2_measured_ms,p2_rtt_ms,p2_comp_ms,p2_arduino_ms,p2_foul,serial_rtt_ms,serial_jitter_ms,ws_rtt_ms,ws_jitter_ms
+2026-12-14T23:15:16,1,B,wifi,1,p1,compensated,Local (Arduino),serial,382.564,2.717,379.846,380.42,0,Remote (Web),ws,793.731,12.884,780.847,,0,2.717,0.995,12.884,3.538
+2026-12-14T23:15:23,2,B,wifi,1,p2,compensated,Local (Arduino),serial,395.072,2.308,392.764,391.42,0,Remote (Web),ws,335.254,16.553,318.701,,0,2.308,0.935,16.553,9.791
+2026-12-14T23:15:30,3,B,wifi,1,p1,compensated,Local (Arduino),serial,283.78,2.22,281.559,281.1,0,Remote (Web),ws,357.513,14.05,343.463,,0,2.22,0.964,14.05,26.315
+2026-12-14T23:16:08,4,A,wifi,1,p1,timeout,Button (Arduino),serial,309.111,3.508,305.603,306.132,0,Touch (Arduino),serial,,3.508,,,0,3.508,1.045,10.474,5.783
+2026-12-14T23:16:16,5,A,wifi,1,p2,compensated,Button (Arduino),serial,2039.981,2.434,2037.547,2034.108,0,Touch (Arduino),serial,573.864,2.434,571.43,570.848,0,2.434,1.007,10.474,5.783
+2026-12-14T23:16:18,6,A,wifi,1,p1,foul by p2,Button (Arduino),serial,,,,,0,Touch (Arduino),serial,,,,,1,2.402,0.999,10.474,5.783
+2026-12-14T23:16:30,7,A,wifi,1,p1,foul by p2,Button (Arduino),serial,,,,,0,Touch (Arduino),serial,,,,,1,2.529,1.05,10.474,5.783
+2026-12-14T23:16:35,8,A,wifi,1,p2,foul by p1,Button (Arduino),serial,,,,,1,Touch (Arduino),serial,,,,,0,2.843,1.124,10.474,5.783
+2026-12-14T23:16:43,9,A,wifi,1,p1,timeout,Button (Arduino),serial,1639.785,3.069,1636.716,1633.376,0,Touch (Arduino),serial,,3.069,,,0,3.069,1.051,10.474,5.783
+2026-12-14T23:19:09,10,A,wifi,1,p1,timeout,Button (Arduino),serial,421.095,2.984,418.111,418.968,0,Touch (Arduino),serial,,2.984,,,0,2.984,1.129,10.474,5.783
+2026-12-14T23:19:16,11,A,wifi,1,p1,timeout,Button (Arduino),serial,2731.215,2.471,2728.744,2723.784,0,Touch (Arduino),serial,,2.471,,,0,2.471,1.084,13.979,
+2026-12-14T23:19:25,12,A,wifi,1,p1,timeout,Button (Arduino),serial,597.88,2.087,595.793,593.44,0,Touch (Arduino),serial,,2.087,,,0,2.087,1.096,17.108,18.152
+2026-12-14T23:19:34,13,A,wifi,1,p1,timeout,Button (Arduino),serial,610.268,2.955,607.312,606.964,0,Touch (Arduino),serial,,2.955,,,0,2.955,0.517,10.783,4.141
+2026-12-14T23:19:37,14,A,wifi,1,p2,foul by p1,Button (Arduino),serial,,,,,1,Touch (Arduino),serial,,,,,0,3.759,0.882,10.944,3.964
+2026-12-14T23:19:46,15,A,wifi,1,p1,timeout,Button (Arduino),serial,1120.696,2.256,1118.44,1115.94,0,Touch (Arduino),serial,,2.256,,,0,2.256,1.043,10.486,3.087
+2026-12-14T23:19:49,16,A,wifi,1,p2,foul by p1,Button (Arduino),serial,,,,,1,Touch (Arduino),serial,,,,,0,2.28,0.266,10.261,4.295
+2026-12-14T23:19:58,17,A,wifi,1,p1,timeout,Button (Arduino),serial,258.964,2.94,256.024,255.44,0,Touch (Arduino),serial,,2.94,,,0,2.94,0.746,10.949,5.452
+2026-12-14T23:20:07,18,A,wifi,1,p1,timeout,Button (Arduino),serial,492.029,2.399,489.63,487.476,0,Touch (Arduino),serial,,2.399,,,0,2.399,0.936,9.634,3.645
+2026-12-14T23:20:10,19,A,wifi,1,p2,foul by p1,Button (Arduino),serial,,,,,1,Touch (Arduino),serial,,,,,0,3.499,0.615,11.184,83.467
+2026-12-14T23:20:36,20,A,wifi,1,,timeout,Button (Arduino),serial,,3.008,,,0,Touch (Arduino),serial,,3.008,,,0,3.008,0.553,10.72,3.011
+2026-12-14T23:22:47,21,B,wifi,1,p2,compensated,Local (Arduino),serial,440.915,2.849,438.066,438.004,0,Remote (Web),ws,209.81,11.396,198.415,,0,2.849,0.901,11.396,8.246
+2026-12-14T23:22:52,22,B,wifi,1,p2,compensated,Local (Arduino),serial,284.345,3.137,281.209,283.008,0,Remote (Web),ws,221.618,13.884,207.734,,0,3.137,0.701,13.884,8.14
+2026-12-14T23:22:57,23,B,wifi,1,p2,compensated,Local (Arduino),serial,408.172,3.171,405.001,404.104,0,Remote (Web),ws,217.761,17.118,200.643,,0,3.171,0.788,17.118,15.89
+2026-12-14T23:23:06,24,B,wifi,1,p2,timeout,Local (Arduino),serial,,4.003,,,0,Remote (Web),ws,210.569,12.183,198.386,,0,4.003,0.469,12.183,10.124
+2026-12-14T23:23:14,25,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.44,,,0,Remote (Web),ws,242.331,10.889,231.442,,0,2.44,0.712,10.889,5.097
+2026-12-14T23:23:21,26,B,wifi,1,p2,compensated,Local (Arduino),serial,390.067,2.42,387.647,388.088,0,Remote (Web),ws,214.163,11.455,202.708,,0,2.42,0.628,11.455,3.362
+2026-12-14T23:23:29,27,B,wifi,1,p2,timeout,Local (Arduino),serial,,4.251,,,0,Remote (Web),ws,39.981,9.763,30.217,,0,4.251,0.549,9.763,3.61
+2026-12-14T23:23:38,28,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.47,,,0,Remote (Web),ws,220.651,8.234,212.418,,0,2.47,0.256,8.234,4.121
+2026-12-14T23:23:45,29,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.68,,,0,Remote (Web),ws,216.643,8.692,207.951,,0,2.68,0.304,8.692,3.924
+2026-12-14T23:23:54,30,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.464,,,0,Remote (Web),ws,212.745,20.239,192.507,,0,3.464,0.824,20.239,13.083
+2026-12-14T23:26:17,31,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.456,,,0,Remote (Web),ws,260.426,58.779,201.646,,0,2.456,0.763,58.779,10.974
+2026-12-14T23:26:26,32,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.388,,,0,Remote (Web),ws,260.995,58.781,202.214,,0,2.388,0.842,58.781,4.182
+2026-12-14T23:26:34,33,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.756,,,0,Remote (Web),ws,266.659,59.901,206.758,,0,2.756,0.734,59.901,2.775
+2026-12-14T23:26:43,34,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.458,,,0,Remote (Web),ws,277.519,58.828,218.691,,0,3.458,0.295,58.828,6.747
+2026-12-14T23:26:52,35,B,wifi,1,p2,timeout,Local (Arduino),serial,,4.042,,,0,Remote (Web),ws,272.736,58.877,213.859,,0,4.042,0.568,58.877,4.76
+2026-12-14T23:27:01,36,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.486,,,0,Remote (Web),ws,272.888,60.192,212.695,,0,2.486,0.493,60.192,5.388
+2026-12-14T23:27:11,37,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.963,,,0,Remote (Web),ws,261.212,59.9,201.312,,0,2.963,0.724,59.9,7.246
+2026-12-14T23:27:19,38,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.125,,,0,Remote (Web),ws,263.802,62.338,201.463,,0,3.125,0.516,62.338,7.569
+2026-12-14T23:27:28,39,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.793,,,0,Remote (Web),ws,260.593,60.557,200.037,,0,2.793,0.742,60.557,4.843
+2026-12-14T23:27:36,40,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.676,,,0,Remote (Web),ws,270.573,62.876,207.696,,0,2.676,0.596,62.876,24.708
+2026-12-14T23:29:41,41,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.74,,,0,Remote (Web),ws,311.451,110.593,200.858,,0,2.74,0.756,110.593,4.529
+2026-12-14T23:29:51,42,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.472,,,0,Remote (Web),ws,316.739,114.007,202.732,,0,2.472,0.842,114.007,132.303
+2026-12-14T23:29:58,43,B,wifi,1,p2,timeout,Local (Arduino),serial,,4.269,,,0,Remote (Web),ws,325.171,109.793,215.378,,0,4.269,0.97,110.611,97.582
+2026-12-14T23:30:05,44,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.118,,,0,Remote (Web),ws,311.627,118.308,193.319,,0,3.118,0.796,118.308,13.919
+2026-12-14T23:30:14,45,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.88,,,0,Remote (Web),ws,330.077,109.744,220.333,,0,3.88,0.928,109.744,4.622
+2026-12-14T23:30:22,46,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.576,,,0,Remote (Web),ws,317.54,109.13,208.41,,0,3.576,0.437,109.13,7.073
+2026-12-14T23:30:30,47,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.605,,,0,Remote (Web),ws,311.353,108.014,203.339,,0,3.605,0.113,107.593,3.621
+2026-12-14T23:30:40,48,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.966,,,0,Remote (Web),ws,308.315,110.768,197.547,,0,3.966,0.727,110.768,3.277
+2026-12-14T23:30:48,49,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.389,,,0,Remote (Web),ws,309.963,110.048,199.914,,0,2.389,0.239,110.048,11.054
+2026-12-14T23:30:57,50,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.959,,,0,Remote (Web),ws,317.812,110.813,206.999,,0,3.959,0.319,110.813,4.103
+2026-12-14T23:31:39,51,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.448,,,0,Remote (Web),ws,342.479,106.05,236.428,,0,2.448,0.219,106.05,27.785
+2026-12-14T23:31:49,52,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.695,,,0,Remote (Web),ws,296.401,102.465,193.936,,0,2.695,0.764,102.465,36.2
+2026-12-14T23:31:58,53,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.921,,,0,Remote (Web),ws,321.275,117.25,204.026,,0,2.921,0.913,117.25,32.203
+2026-12-14T23:32:08,54,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.31,,,0,Remote (Web),ws,356.409,123.949,232.46,,0,3.31,0.476,123.949,30.784
+2026-12-14T23:32:16,55,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.385,,,0,Remote (Web),ws,777.713,132.022,645.692,,0,2.385,0.996,132.022,36.694
+2026-12-14T23:32:25,56,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.317,,,0,Remote (Web),ws,314.134,122.25,191.884,,0,2.317,0.116,122.25,165.058
+2026-12-14T23:32:34,57,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.389,,,0,Remote (Web),ws,320.63,108.376,212.255,,0,3.389,0.9,108.376,187.713
+2026-12-14T23:32:42,58,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.124,,,0,Remote (Web),ws,343.757,161.475,182.282,,0,3.124,0.942,159.973,140.57
+2026-12-14T23:32:51,59,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.302,,,0,Remote (Web),ws,313.478,116.601,196.877,,0,3.302,0.558,116.601,39.612
+2026-12-14T23:32:59,60,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.359,,,0,Remote (Web),ws,769.414,105.663,663.751,,0,3.359,0.234,110.111,187.826
+2026-12-14T23:33:39,61,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.478,,,0,Remote (Web),ws,213.045,14.012,199.032,,0,3.478,0.872,15.05,72.454
+2026-12-14T23:33:48,62,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.089,,,0,Remote (Web),ws,213.892,9.951,203.942,,0,3.089,0.736,9.951,87.945
+2026-12-14T23:33:56,63,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.45,,,0,Remote (Web),ws,238.792,13.454,225.338,,0,2.45,0.258,13.454,97.059
+2026-12-14T23:34:05,64,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.021,,,0,Remote (Web),ws,243.853,13.942,229.911,,0,3.021,0.914,13.942,86.088
+2026-12-14T23:34:13,65,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.451,,,0,Remote (Web),ws,215.968,18.105,197.863,,0,2.451,0.729,18.105,87.882
+2026-12-14T23:34:23,66,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.165,,,0,Remote (Web),ws,214.787,9.494,205.293,,0,3.165,0.604,9.494,4.711
+2026-12-14T23:34:33,67,B,wifi,1,p2,timeout,Local (Arduino),serial,,3.633,,,0,Remote (Web),ws,210.765,25.701,185.064,,0,3.633,0.72,25.701,99.205
+2026-12-14T23:34:40,68,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.908,,,0,Remote (Web),ws,210.33,12.193,198.137,,0,2.908,0.835,12.193,68.283
+2026-12-14T23:34:49,69,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.406,,,0,Remote (Web),ws,217.732,12.794,204.937,,0,2.406,0.449,12.794,64.231
+2026-12-14T23:34:56,70,B,wifi,1,p2,timeout,Local (Arduino),serial,,2.442,,,0,Remote (Web),ws,213.02,10.442,202.578,,0,2.442,0.768,10.442,62.502
